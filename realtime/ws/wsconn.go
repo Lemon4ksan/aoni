@@ -428,6 +428,8 @@ func (c *wsRawConn) readFrameScoped(scope *borrow.Scope) (byte, []byte, error) {
 		if opcode >= FrameClose {
 			switch opcode {
 			case FrameClose:
+				code, reason := ParseCloseMessage(payload)
+
 				// RFC 6455 §5.5.1: Close frame echo protocol.
 				closeCode := []byte{0x03, 0xe8}
 				if len(payload) >= 2 {
@@ -437,7 +439,7 @@ func (c *wsRawConn) readFrameScoped(scope *borrow.Scope) (byte, []byte, error) {
 				_ = c.writeFrame(FrameClose, closeCode)
 				_ = c.Close()
 
-				return 0, nil, io.EOF
+				return 0, nil, &CloseError{Code: code, Reason: reason}
 
 			case FramePing:
 				_ = c.writeFrame(FramePong, payload)
