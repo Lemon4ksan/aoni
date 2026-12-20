@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/Lemon4ksan/aoni/compare/v0.7.0...v0.7.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **ws:** return CloseError on Close frame instead of io.EOF ([#15](https://github.com/Lemon4ksan/aoni/issues/15)) ([23ab73f](https://github.com/Lemon4ksan/aoni/commit/23ab73fc34afc2119db6dc0a08a2a69a66afeb07))
+
 ## [0.7.0](https://github.com/Lemon4ksan/aoni/compare/v0.6.1...v0.7.0) (2026-10-17)
 
 
